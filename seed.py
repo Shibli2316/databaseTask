@@ -3,13 +3,13 @@ import psycopg2
 from datetime import datetime, timedelta
 import random
 
-# Database connection - ADJUST THESE TO YOUR LOCAL CREDENTIALS
+# Database connection
 conn = psycopg2.connect(
-    dbname='health',  # Your database name
-    user='postgres',  # Your PostgreSQL username (default is 'postgres')
-    password='pass',  # Replace with your actual password
-    host='localhost',  # Localhost for local setup
-    port='5433'  # Default PostgreSQL port
+    dbname='health',  # database name
+    user='postgres',  # PostgreSQL username (default is 'postgres')
+    password='pass',  # your actual password
+    host='localhost',  
+    port='5433'  # PostgreSQL port
 )
 cur = conn.cursor()
 
