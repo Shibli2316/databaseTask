@@ -1,5 +1,3 @@
--- materialized_view.sql
-
 -- Create materialized view based on 30-min query
 CREATE MATERIALIZED VIEW public.mv_health_30m AS
 WITH users AS (
@@ -51,6 +49,3 @@ LEFT JOIN agg_data ad ON ab.user_id = ad.user_id AND ab.bucket_30m = ad.bucket_3
 CREATE INDEX idx_mv_user_id ON public.mv_health_30m (user_id);
 CREATE INDEX idx_mv_bucket_30m ON public.mv_health_30m (bucket_30m);
 
--- How to refresh and query
--- REFRESH MATERIALIZED VIEW CONCURRENTLY public.mv_health_30m;
--- SELECT * FROM public.mv_health_30m ORDER BY user_id, bucket_30m;
